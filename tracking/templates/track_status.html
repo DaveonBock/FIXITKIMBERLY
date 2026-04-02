@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto">
+    <div class="mb-16">
+        <h1 class="text-5xl font-black text-slate-900 tracking-tighter">Track Status</h1>
+        <p class="text-slate-500 mt-4 text-xl font-medium">Monitoring the lifecycle of municipal repair requests.</p>
+    </div>
+
+    <div class="bg-white p-5 rounded-[4rem] shadow-[0_40px_100px_-20px_rgba(15,23,42,0.1)] border border-slate-200 flex items-center mb-16 transform transition-all focus-within:ring-8 focus-within:ring-blue-500/5">
+        <div class="pl-10 text-3xl">🔍</div>
+        <input type="text" placeholder="Enter Ticket Reference (FK-2026-X)" 
+            class="flex-1 p-6 text-2xl outline-none bg-transparent font-bold placeholder:text-slate-200 text-slate-800">
+        <button class="bg-blue-600 hover:bg-blue-700 text-white px-16 py-7 rounded-[3.5rem] font-black tracking-[0.3em] text-[10px] uppercase shadow-xl shadow-blue-500/40 transition-all active:scale-95">
+            Execute Search
+        </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <div class="lg:col-span-2 bg-white rounded-[3.5rem] border border-slate-200 shadow-sm p-14">
+            <div class="flex items-center justify-between mb-16">
+                <span class="text-[11px] font-black text-blue-600 uppercase tracking-[0.4em]">Tracking Engine</span>
+                <span class="px-4 py-1.5 bg-slate-100 text-[9px] font-black text-slate-400 rounded-full tracking-widest uppercase">Idle State</span>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-12">
+                <div class="flex items-center space-x-6 opacity-20 group">
+                    <div class="w-14 h-14 rounded-3xl bg-slate-100 flex items-center justify-center font-black text-slate-400 text-xl">1</div>
+                    <div>
+                        <p class="font-black text-xs uppercase tracking-widest text-slate-900">Logged</p>
+                        <p class="text-[10px] font-bold text-slate-400 mt-1 uppercase">Awaiting Data</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6 opacity-20 group">
+                    <div class="w-14 h-14 rounded-3xl bg-slate-100 flex items-center justify-center font-black text-slate-400 text-xl">2</div>
+                    <div>
+                        <p class="font-black text-xs uppercase tracking-widest text-slate-900">Deployment</p>
+                        <p class="text-[10px] font-bold text-slate-400 mt-1 uppercase">Field Assignment</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-[#0f172a] rounded-[3.5rem] p-12 text-white flex flex-col justify-between shadow-2xl relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/20 rounded-full blur-3xl"></div>
+            <div class="text-4xl relative z-10">🌍</div>
+            <div class="relative z-10">
+                <h4 class="text-2xl font-black tracking-tight leading-tight mb-6">Kimberley Connect</h4>
+                <p class="text-slate-400 text-sm font-medium leading-relaxed">Your reports are automatically geo-tagged to help municipal teams find faults faster.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
